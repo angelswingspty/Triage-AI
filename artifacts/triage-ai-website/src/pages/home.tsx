@@ -41,6 +41,160 @@ const staggerContainer = {
   }
 };
 
+function ContactSection() {
+  const [requestType, setRequestType] = React.useState<"demo" | "pilot">("demo");
+  const [submitted, setSubmitted] = React.useState(false);
+  const [name, setName] = React.useState("");
+  const [org, setOrg] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [message, setMessage] = React.useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <section id="contact" className="py-24 bg-slate-50 relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="max-w-2xl mx-auto bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-slate-200">
+          {submitted ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="text-center py-8"
+            >
+              <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                <CheckCircle2 className="w-8 h-8 text-primary" />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-3">Request Received</h3>
+              <p className="text-slate-600 mb-2">
+                Thank you, {name || "there"}. We'll be in touch within one business day to{" "}
+                {requestType === "demo" ? "schedule your demo" : "discuss the pilot program"}.
+              </p>
+              <p className="text-sm text-slate-400">A confirmation will be sent to {email || "your email"}.</p>
+              <Button
+                className="mt-8"
+                variant="outline"
+                onClick={() => {
+                  setSubmitted(false);
+                  setName(""); setOrg(""); setEmail(""); setMessage("");
+                }}
+              >
+                Submit another request
+              </Button>
+            </motion.div>
+          ) : (
+            <>
+              <div className="text-center mb-10">
+                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Partner With Triage AI</h2>
+                <p className="text-slate-600">Join leading health systems in deploying the next generation of clinical intelligence.</p>
+              </div>
+
+              <form className="space-y-6" onSubmit={handleSubmit}>
+                {/* Request type toggle */}
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-slate-900">I want to</label>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      data-testid="toggle-schedule-demo"
+                      onClick={() => setRequestType("demo")}
+                      className={`py-3 px-4 rounded-xl border-2 text-sm font-semibold transition-all ${
+                        requestType === "demo"
+                          ? "border-primary bg-primary/5 text-primary"
+                          : "border-slate-200 text-slate-500 hover:border-slate-300"
+                      }`}
+                    >
+                      Schedule a Demo
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="toggle-join-pilot"
+                      onClick={() => setRequestType("pilot")}
+                      className={`py-3 px-4 rounded-xl border-2 text-sm font-semibold transition-all ${
+                        requestType === "pilot"
+                          ? "border-primary bg-primary/5 text-primary"
+                          : "border-slate-200 text-slate-500 hover:border-slate-300"
+                      }`}
+                    >
+                      Join Pilot Program
+                    </button>
+                  </div>
+                  <p className="text-xs text-slate-400 pt-1">
+                    {requestType === "demo"
+                      ? "We'll walk you through the platform in a 30-minute live session."
+                      : "Get early access to deploy Triage AI within your health system."}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-slate-900">Full Name</label>
+                    <Input
+                      required
+                      placeholder="Dr. Jane Doe"
+                      className="bg-slate-50"
+                      data-testid="input-name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-slate-900">Organization</label>
+                    <Input
+                      required
+                      placeholder="General Hospital"
+                      className="bg-slate-50"
+                      data-testid="input-organization"
+                      value={org}
+                      onChange={(e) => setOrg(e.target.value)}
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-slate-900">Work Email</label>
+                  <Input
+                    required
+                    type="email"
+                    placeholder="jane@hospital.org"
+                    className="bg-slate-50"
+                    data-testid="input-email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-slate-900">Message</label>
+                  <Textarea
+                    placeholder="Tell us about your clinical workflow needs..."
+                    className="min-h-[120px] bg-slate-50"
+                    data-testid="input-message"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                  />
+                </div>
+                <div className="pt-2">
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full h-12 text-base"
+                    data-testid="button-submit-contact"
+                  >
+                    {requestType === "demo" ? "Request Demo" : "Apply for Pilot Program"}
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </div>
+              </form>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
@@ -536,46 +690,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 8: CONTACT */}
-      <section id="contact" className="py-24 bg-slate-50 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="max-w-2xl mx-auto bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-slate-200">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Partner With Triage AI</h2>
-              <p className="text-slate-600">Join leading health systems in deploying the next generation of clinical intelligence.</p>
-            </div>
-            
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-slate-900">Full Name</label>
-                  <Input placeholder="Dr. Jane Doe" className="bg-slate-50" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-slate-900">Organization</label>
-                  <Input placeholder="General Hospital" className="bg-slate-50" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-900">Work Email</label>
-                <Input type="email" placeholder="jane@hospital.org" className="bg-slate-50" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-900">Message</label>
-                <Textarea placeholder="Tell us about your clinical workflow needs..." className="min-h-[120px] bg-slate-50" />
-              </div>
-              <div className="pt-4 flex flex-col sm:flex-row gap-4">
-                <Button type="submit" size="lg" className="w-full sm:w-auto h-12 px-8">
-                  Schedule a Demo
-                </Button>
-                <Button type="button" variant="outline" size="lg" className="w-full sm:w-auto h-12 px-8">
-                  Join Our Pilot Program
-                </Button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
+      <ContactSection />
     </div>
   );
 }
