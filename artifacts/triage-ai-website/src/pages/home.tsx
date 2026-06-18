@@ -211,13 +211,13 @@ export default function Home() {
             >
               <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium w-fit">
                 <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
-                Now available for early access
+                AI-Powered Diagnostic Support — Now in Beta
               </motion.div>
               <motion.h1 variants={fadeIn} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-tight">
                 Transforming Clinical Conversations into <span className="text-primary">Clinical Intelligence.</span>
               </motion.h1>
               <motion.p variants={fadeIn} className="text-lg md:text-xl text-slate-600 max-w-xl leading-relaxed">
-                Triage AI converts patient-provider conversations into structured documentation, evidence-based insights, and diagnostic support—helping clinicians make faster, more informed decisions.
+                Triage AI listens to patient encounters and instantly surfaces differential diagnoses, red flag alerts, and evidence-based guidance — while automatically generating structured clinical documentation.
               </motion.p>
               <motion.div variants={fadeIn} className="flex flex-wrap items-center gap-4 pt-4">
                 <Button size="lg" className="h-12 px-8 text-base shadow-lg shadow-primary/20">
@@ -345,9 +345,9 @@ export default function Home() {
             variants={fadeIn}
             className="text-center max-w-3xl mx-auto mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Healthcare Documentation is Broken</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Two Problems. One Platform.</h2>
             <p className="text-lg text-slate-600 leading-relaxed">
-              Physicians spend hours documenting encounters while navigating increasingly complex patient presentations. Important details can be overlooked, contributing to clinician burnout and diagnostic delays.
+              Physicians are buried in documentation while simultaneously expected to catch every diagnostic signal in increasingly complex patient presentations. Both failures have real consequences — for clinicians and patients alike.
             </p>
           </motion.div>
 
@@ -359,9 +359,9 @@ export default function Home() {
             className="grid grid-cols-1 md:grid-cols-3 gap-8"
           >
             {[
-              { stat: "62%", label: "of physicians report burnout", icon: <Activity className="w-8 h-8 text-red-500" /> },
-              { stat: "2+ hrs", label: "per day spent on documentation", icon: <Clock className="w-8 h-8 text-amber-500" /> },
-              { stat: "40k+", label: "diagnostic errors annually", icon: <ShieldAlert className="w-8 h-8 text-primary" /> }
+              { stat: "62%", label: "of physicians report burnout from documentation overload", icon: <Activity className="w-8 h-8 text-red-500" /> },
+              { stat: "2+ hrs", label: "lost per day to manual charting — time taken from patients", icon: <Clock className="w-8 h-8 text-amber-500" /> },
+              { stat: "40k+", label: "diagnostic errors annually in the US alone", icon: <ShieldAlert className="w-8 h-8 text-primary" /> }
             ].map((item, i) => (
               <motion.div key={i} variants={fadeIn}>
                 <Card className="border-slate-100 shadow-sm hover:shadow-md transition-shadow bg-slate-50/50 text-center py-8">
@@ -391,7 +391,7 @@ export default function Home() {
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">From Conversation to Clinical Insight</h2>
             <p className="text-lg text-slate-400">
-              A seamless pipeline that operates ambiently in the background, requiring zero extra clicks.
+              A seamless pipeline that captures every word, synthesizes the full clinical picture, and delivers diagnostic intelligence — all before the encounter ends.
             </p>
           </motion.div>
 
@@ -401,10 +401,10 @@ export default function Home() {
             
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 relative z-10">
               {[
-                { title: "Encounter", desc: "Ambient AI securely captures the conversation", icon: <Users className="w-6 h-6" /> },
-                { title: "Analysis", desc: "NLP extracts medical entities and context", icon: <BrainCircuit className="w-6 h-6" /> },
-                { title: "Synthesis", desc: "Generates structured SOAP notes & summaries", icon: <FileText className="w-6 h-6" /> },
-                { title: "Insight", desc: "Surfaces DDx, red flags, and guidelines", icon: <LineChart className="w-6 h-6" /> }
+                { title: "Encounter", desc: "Ambient AI securely captures the full patient-provider conversation", icon: <Users className="w-6 h-6" /> },
+                { title: "Analysis", desc: "Medical NLP extracts symptoms, history, and clinical entities in real time", icon: <BrainCircuit className="w-6 h-6" /> },
+                { title: "Diagnosis", desc: "AI Clinical Reasoning Engine generates ranked differential diagnoses with supporting evidence", icon: <Search className="w-6 h-6" /> },
+                { title: "Documentation", desc: "Auto-generates SOAP notes, red flag alerts, labs, and referral recommendations", icon: <FileText className="w-6 h-6" /> }
               ].map((step, i) => (
                 <motion.div 
                   key={i}
@@ -436,20 +436,20 @@ export default function Home() {
             variants={fadeIn}
             className="mb-16 md:text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Core Features</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Diagnostic Support & Clinical Intelligence</h2>
             <p className="text-lg text-slate-600 max-w-2xl md:mx-auto">
-              A comprehensive suite of tools designed to augment clinical intelligence and streamline workflows.
+              From real-time differential diagnosis to automated documentation — a full suite built to make every clinician sharper and faster.
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { title: "AI Documentation", desc: "Automatically transcribes and summarizes patient encounters into structured formats.", icon: <FileText className="w-6 h-6" /> },
-              { title: "Clinical Reasoning", desc: "Suggests evidence-informed differential diagnoses based on real-time extraction.", icon: <BrainCircuit className="w-6 h-6" /> },
-              { title: "Red Flag Detection", desc: "Identifies potentially urgent symptoms and missed warning signs instantly.", icon: <AlertCircle className="w-6 h-6" /> },
-              { title: "Treatment Guidance", desc: "Surfaces guideline-based treatment considerations at the point of care.", icon: <Pill className="w-6 h-6" /> },
-              { title: "Referral Intelligence", desc: "Recommends appropriate specialist referrals based on clinical presentation.", icon: <Network className="w-6 h-6" /> },
-              { title: "EHR Integration", desc: "Seamlessly integrates with Epic, Cerner, and existing clinical workflows.", icon: <Database className="w-6 h-6" /> }
+              { title: "Differential Diagnosis Engine", desc: "Generates ranked, evidence-backed differential diagnoses in real time as the encounter unfolds — surfacing what you might not think to check.", icon: <BrainCircuit className="w-6 h-6" />, highlight: true },
+              { title: "Red Flag Detection", desc: "Flags critical symptom combinations and missed warning signs the moment they appear in conversation — before the patient leaves the room.", icon: <AlertCircle className="w-6 h-6" />, highlight: true },
+              { title: "AI Documentation", desc: "Automatically transcribes and structures patient encounters into SOAP notes, freeing physicians from hours of manual charting.", icon: <FileText className="w-6 h-6" />, highlight: false },
+              { title: "Treatment Guidance", desc: "Surfaces evidence-based treatment considerations and guideline references matched to the patient's specific presentation.", icon: <Pill className="w-6 h-6" />, highlight: false },
+              { title: "Referral Intelligence", desc: "Recommends appropriate specialist referrals based on the full clinical picture — not just what was documented.", icon: <Network className="w-6 h-6" />, highlight: false },
+              { title: "EHR Integration", desc: "Seamlessly integrates with Epic, Cerner, and existing clinical workflows with no disruption to current practice.", icon: <Database className="w-6 h-6" />, highlight: false }
             ].map((feature, i) => (
               <motion.div 
                 key={i}
@@ -458,12 +458,13 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
               >
-                <Card className="h-full border-slate-200 hover:border-primary/50 transition-colors shadow-sm hover:shadow-md bg-white">
+                <Card className={`h-full transition-colors shadow-sm hover:shadow-md ${feature.highlight ? "border-primary/40 bg-primary/5 hover:border-primary" : "border-slate-200 bg-white hover:border-primary/50"}`}>
                   <CardHeader>
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+                    <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${feature.highlight ? "bg-primary text-white shadow-md shadow-primary/30" : "bg-primary/10 text-primary"}`}>
                       {feature.icon}
                     </div>
                     <CardTitle className="text-xl">{feature.title}</CardTitle>
+                    {feature.highlight && <span className="text-xs font-semibold text-primary uppercase tracking-wide">Core Capability</span>}
                   </CardHeader>
                   <CardContent>
                     <p className="text-slate-600 leading-relaxed">{feature.desc}</p>
@@ -487,16 +488,21 @@ export default function Home() {
             >
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Assistive AI. Human Judgment.</h2>
               <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                Triage AI does not replace physicians. It augments clinical decision-making by surfacing relevant information, identifying patterns, and supporting evidence-based care while keeping the clinician firmly in control.
+                Triage AI does not replace physician judgment — it sharpens it. By surfacing differential diagnoses, flagging missed warning signs, and eliminating documentation burden, it lets clinicians focus on what they were trained to do.
               </p>
               
               <div className="space-y-6">
                 <div className="bg-slate-50 p-6 rounded-xl border border-slate-100">
                   <h3 className="font-semibold text-slate-900 mb-4 flex items-center gap-2">
-                    <X className="w-5 h-5 text-red-500" /> Traditional Documentation
+                    <X className="w-5 h-5 text-red-500" /> Without Triage AI
                   </h3>
                   <ul className="space-y-3">
-                    {["Manual, repetitive notes", "Time-consuming charting", "Information fragmentation"].map((item, i) => (
+                    {[
+                      "Hours lost to manual charting",
+                      "Diagnostic signals missed under cognitive load",
+                      "No systematic check for critical red flags",
+                      "Inconsistent documentation across encounters",
+                    ].map((item, i) => (
                       <li key={i} className="flex items-start gap-3 text-slate-600">
                         <div className="w-1.5 h-1.5 rounded-full bg-slate-400 mt-2 shrink-0" />
                         {item}
@@ -507,10 +513,15 @@ export default function Home() {
                 
                 <div className="bg-primary/5 p-6 rounded-xl border border-primary/20">
                   <h3 className="font-semibold text-primary mb-4 flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-primary" /> The Triage AI Way
+                    <CheckCircle2 className="w-5 h-5 text-primary" /> With Triage AI
                   </h3>
                   <ul className="space-y-3">
-                    {["Automated, structured documentation", "Instant clinical summaries", "Real-time diagnostic support"].map((item, i) => (
+                    {[
+                      "Ranked differential diagnoses generated in real time",
+                      "Critical red flags surfaced before the patient leaves",
+                      "Automated SOAP notes and clinical summaries",
+                      "Evidence-based treatment and referral guidance",
+                    ].map((item, i) => (
                       <li key={i} className="flex items-start gap-3 text-slate-700 font-medium">
                         <CheckCircle2 className="w-4 h-4 text-primary mt-1 shrink-0" />
                         {item}
@@ -603,11 +614,12 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { title: "Reduced Burden", desc: "Lower documentation time by up to 60%, drastically reducing physician burnout.", icon: <Clock className="w-6 h-6 text-primary" /> },
-              { title: "Increased Efficiency", desc: "See more patients without extending hours through streamlined ambient workflows.", icon: <Activity className="w-6 h-6 text-primary" /> },
-              { title: "Faster Decisions", desc: "Instant synthesis of complex histories accelerates diagnostic pathways.", icon: <BrainCircuit className="w-6 h-6 text-primary" /> },
-              { title: "Patient Experience", desc: "Enable face-to-face interaction instead of screen-time during encounters.", icon: <Users className="w-6 h-6 text-primary" /> },
-              { title: "Care Coordination", desc: "Standardized, thorough documentation improves handoffs and referrals.", icon: <Network className="w-6 h-6 text-primary" /> }
+              { title: "Fewer Missed Diagnoses", desc: "AI-assisted differential diagnosis catches patterns clinicians may miss under time pressure and cognitive load.", icon: <BrainCircuit className="w-6 h-6 text-primary" /> },
+              { title: "Reduced Documentation Burden", desc: "Lower charting time by up to 60%, giving physicians hours back per day to focus on patient care.", icon: <Clock className="w-6 h-6 text-primary" /> },
+              { title: "Earlier Red Flag Recognition", desc: "Critical symptom combinations are flagged in real time — before the encounter ends and the window closes.", icon: <ShieldAlert className="w-6 h-6 text-primary" /> },
+              { title: "Increased Clinician Efficiency", desc: "See more patients without extending hours through ambient AI workflows that eliminate administrative friction.", icon: <Activity className="w-6 h-6 text-primary" /> },
+              { title: "Better Patient Experience", desc: "Physicians spend more time making eye contact and less time at a keyboard — patients notice the difference.", icon: <Users className="w-6 h-6 text-primary" /> },
+              { title: "Stronger Care Coordination", desc: "Consistent, structured documentation improves handoffs, specialist referrals, and continuity of care.", icon: <Network className="w-6 h-6 text-primary" /> }
             ].map((metric, i) => (
               <motion.div 
                 key={i}
@@ -681,9 +693,9 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">The Clinical Intelligence Layer for Healthcare</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">The Diagnostic Intelligence Layer for Healthcare</h2>
             <p className="text-xl text-slate-600 leading-relaxed">
-              Our vision is a future where every patient encounter becomes actionable clinical intelligence. By combining ambient documentation with AI-powered clinical reasoning, Triage AI helps healthcare professionals deliver safer, more efficient, and more personalized care.
+              Our vision is a future where no diagnosis is missed because a physician was too busy documenting. By pairing real-time diagnostic reasoning with ambient documentation, Triage AI helps clinicians deliver safer, more accurate, and more efficient care — at scale.
             </p>
           </motion.div>
         </div>
