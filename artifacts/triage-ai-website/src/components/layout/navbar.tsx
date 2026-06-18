@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import triageLogo from "@assets/triage_ai_transparent_1781806746040.png";
+import triageLogo from "@assets/triage_ai_transparent_1781808689258.png";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -63,7 +63,7 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <img src={triageLogo} alt="Triage AI Logo" className="h-8 md:h-10 w-auto" />
+          <img src={triageLogo} alt="Triage AI Logo" className="h-14 md:h-16 w-auto" />
         </Link>
 
         {/* Desktop Nav */}

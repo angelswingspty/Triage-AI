@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import triageLogo from "@assets/triage_ai_transparent_1781806746040.png";
+import triageLogo from "@assets/triage_ai_transparent_1781808689258.png";
 
 function useAnchorNav() {
   const [location, setLocation] = useLocation();
@@ -41,7 +41,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="md:col-span-2">
             <Link href="/" className="inline-block mb-6">
-              <img src={triageLogo} alt="Triage AI Logo" className="h-8 w-auto opacity-80 hover:opacity-100 transition-opacity" />
+              <img src={triageLogo} alt="Triage AI Logo" className="h-20 w-auto opacity-80 hover:opacity-100 transition-opacity" />
             </Link>
             <p className="text-gray-600 max-w-sm mb-6 leading-relaxed">
               Triage AI — Transforming Clinical Conversations into Clinical Intelligence. The next generation of AI-powered clinical decision support.
