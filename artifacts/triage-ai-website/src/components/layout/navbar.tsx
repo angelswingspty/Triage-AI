@@ -4,28 +4,54 @@ import triageLogo from "@assets/triage_ai_transparent_1781806746040.png";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const navLinks = [
+  { label: "Home", anchor: null },
+  { label: "Platform", anchor: "platform" },
+  { label: "Solutions", anchor: "solutions" },
+  { label: "Technology", anchor: "technology" },
+  { label: "Hospitals", anchor: "hospitals" },
+  { label: "About", anchor: "about" },
+  { label: "Contact", anchor: "contact" },
+];
+
 export function Navbar() {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "Platform", href: "/#platform" },
-    { label: "Solutions", href: "/#solutions" },
-    { label: "Technology", href: "/#technology" },
-    { label: "Hospitals", href: "/#hospitals" },
-    { label: "About", href: "/#about" },
-    { label: "Contact", href: "/#contact" },
-  ];
+  const scrollToAnchor = (anchor: string | null) => {
+    if (!anchor) {
+      if (location !== "/") {
+        setLocation("/");
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (location !== "/") {
+      setLocation("/");
+      setTimeout(() => {
+        const el = document.getElementById(anchor);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    } else {
+      const el = document.getElementById(anchor);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handleNavClick = (e: React.MouseEvent, anchor: string | null) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    scrollToAnchor(anchor);
+  };
 
   return (
     <header
@@ -43,19 +69,21 @@ export function Navbar() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.label}
-              href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                location === link.href ? "text-primary" : "text-gray-600"
-              }`}
+              href={link.anchor ? `/#${link.anchor}` : "/"}
+              onClick={(e) => handleNavClick(e, link.anchor)}
+              className="text-sm font-medium text-gray-600 transition-colors hover:text-primary cursor-pointer"
               data-testid={`nav-link-${link.label.toLowerCase()}`}
             >
               {link.label}
-            </Link>
+            </a>
           ))}
           <Link href="/download" data-testid="nav-link-download">
-            <Button variant={location === "/download" ? "default" : "outline"} className="ml-2 font-medium">
+            <Button
+              variant={location === "/download" ? "default" : "outline"}
+              className="ml-2 font-medium"
+            >
               Download
             </Button>
           </Link>
@@ -75,16 +103,17 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-b border-gray-100 shadow-lg absolute top-20 left-0 right-0 py-4 px-4 flex flex-col gap-4">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.label}
-              href={link.href}
-              className="text-base font-medium text-gray-800 hover:text-primary py-2 px-2 rounded-md hover:bg-gray-50 transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
+              href={link.anchor ? `/#${link.anchor}` : "/"}
+              onClick={(e) => handleNavClick(e, link.anchor)}
+              className="text-base font-medium text-gray-800 hover:text-primary py-2 px-2 rounded-md hover:bg-gray-50 transition-colors cursor-pointer"
+              data-testid={`nav-link-mobile-${link.label.toLowerCase()}`}
             >
               {link.label}
-            </Link>
+            </a>
           ))}
-          <div className="pt-2 mt-2 border-t border-gray-100 flex flex-col gap-2">
+          <div className="pt-2 mt-2 border-t border-gray-100">
             <Link href="/download" onClick={() => setMobileMenuOpen(false)}>
               <Button className="w-full justify-start font-medium" variant="default">
                 Download App
