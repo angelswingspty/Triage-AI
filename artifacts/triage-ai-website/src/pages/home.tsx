@@ -361,7 +361,7 @@ export default function Home() {
             {[
               { stat: "62%", label: "of physicians report burnout from documentation overload", icon: <Activity className="w-8 h-8 text-red-500" /> },
               { stat: "2+ hrs", label: "lost per day to manual charting — time taken from patients", icon: <Clock className="w-8 h-8 text-amber-500" /> },
-              { stat: "795K+", label: "deaths or permanent disabilities linked to diagnostic errors annually in the US", icon: <ShieldAlert className="w-8 h-8 text-primary" /> }
+              { stat: "795K+", label: "deaths or permanent disabilities", label2: "linked to diagnostic errors annually in the US", icon: <ShieldAlert className="w-8 h-8 text-primary" /> }
             ].map((item, i) => (
               <motion.div key={i} variants={fadeIn}>
                 <Card className="border-slate-100 shadow-sm hover:shadow-md transition-shadow bg-slate-50/50 text-center py-8">
@@ -370,7 +370,7 @@ export default function Home() {
                       {item.icon}
                     </div>
                     <div className="text-4xl font-bold text-slate-900 mb-2">{item.stat}</div>
-                    <p className="text-slate-600 font-medium">{item.label}</p>
+                    <p className="text-slate-600 font-medium">{item.label}{(item as { label2?: string }).label2 && <><br />{(item as { label2?: string }).label2}</>}</p>
                   </CardContent>
                 </Card>
               </motion.div>
