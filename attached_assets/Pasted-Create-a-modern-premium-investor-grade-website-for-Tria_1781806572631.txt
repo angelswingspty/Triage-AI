@@ -1,0 +1,192 @@
+Create a modern, premium, investor-grade website for **Triage AI**, a healthcare technology company building the next generation of AI-powered clinical decision support.
+
+Brand Colors:
+
+* Primary Blue: #0093D5
+* White
+* Light gray accents
+* Clean healthcare aesthetic inspired by Apple, Stripe, and modern health-tech startups.
+
+Logo Placement:
+
+* Triage AI logo in top left
+* Simple navigation bar with: Home, Platform, Solutions, Technology, Hospitals, About, Contact
+
+Hero Section:
+Headline:
+"Transforming Clinical Conversations into Clinical Intelligence."
+
+Subheadline:
+"Triage AI converts patient-provider conversations into structured documentation, evidence-based insights, and diagnostic support—helping clinicians make faster, more informed decisions."
+
+Call-to-Action Buttons:
+
+* Request Demo
+* Partner With Us
+
+Hero Visual:
+A physician reviewing an AI-generated clinical summary beside a patient encounter transcript. Modern healthcare dashboard showing:
+
+* Transcript
+* SOAP Note
+* Suggested Differential Diagnoses
+* Recommended Labs
+* Red Flag Alerts
+
+Section 1: The Problem
+Title:
+Healthcare Documentation is Broken
+
+Content:
+Physicians spend hours documenting encounters while navigating increasingly complex patient presentations. Important details can be overlooked, contributing to clinician burnout and diagnostic delays.
+
+Include statistics cards:
+
+* Physician burnout
+* Documentation burden
+* Diagnostic error rates
+
+Section 2: The Triage AI Platform
+Title:
+From Conversation to Clinical Insight
+
+Display a workflow diagram:
+
+Patient Encounter
+↓
+Ambient AI Scribe
+↓
+Medical Transcript
+↓
+Clinical Summary
+↓
+AI Clinical Reasoning Engine
+↓
+Differential Diagnoses
+↓
+Treatment & Referral Suggestions
+↓
+Physician Review & Approval
+
+Section 3: Core Features
+Create modern feature cards:
+
+AI Documentation
+Automatically transcribes and summarizes patient encounters.
+
+Clinical Reasoning Support
+Suggests evidence-informed differential diagnoses.
+
+Red Flag Detection
+Identifies potentially urgent symptoms and missed warning signs.
+
+Treatment Guidance
+Surfaces guideline-based treatment considerations.
+
+Referral Intelligence
+Recommends specialist referrals when appropriate.
+
+EHR Integration
+Seamlessly integrates with existing clinical workflows.
+
+Section 4: Designed for Clinicians
+Title:
+Assistive AI. Human Judgment.
+
+Content:
+Triage AI does not replace physicians. It augments clinical decision-making by surfacing relevant information, identifying patterns, and supporting evidence-based care.
+
+Include side-by-side comparison:
+
+Traditional Documentation
+
+* Manual notes
+* Time-consuming charting
+* Information fragmentation
+
+Triage AI
+
+* Automated documentation
+* Structured summaries
+* Clinical insights
+* Diagnostic support
+
+Section 5: Technology
+Title:
+Built for Safety, Trust, and Accuracy
+
+Show architecture diagram:
+
+Speech Recognition
++
+Medical Language Models
++
+Clinical Knowledge Graph
++
+Evidence-Based Guidelines
++
+Human-in-the-Loop Validation
+
+Key principles:
+
+* HIPAA-compliant architecture
+* Physician oversight
+* Explainable recommendations
+* Secure cloud infrastructure
+* Continuous quality improvement
+
+Section 6: Hospital Benefits
+Title:
+Why Health Systems Choose Triage AI
+
+Metrics cards:
+
+* Reduced documentation burden
+* Increased clinician efficiency
+* Faster clinical decision-making
+* Improved patient experience
+* Better care coordination
+
+Section 7: Future Vision
+Title:
+The Clinical Intelligence Layer for Healthcare
+
+Content:
+Our vision is a future where every patient encounter becomes actionable clinical intelligence. By combining ambient documentation with AI-powered clinical reasoning, Triage AI helps healthcare professionals deliver safer, more efficient, and more personalized care.
+
+Section 8: Contact
+Headline:
+Partner With Triage AI
+
+Fields:
+
+* Name
+* Organization
+* Email
+* Message
+
+Buttons:
+
+* Schedule a Demo
+* Join Our Pilot Program
+
+Footer:
+Triage AI
+Transforming Clinical Conversations into Clinical Intelligence.
+
+Include links:
+Privacy Policy
+Terms of Service
+Contact
+
+Overall Design Requirements:
+
+* Premium healthcare technology aesthetic
+* Smooth scrolling animations
+* Responsive mobile design
+* Modern SaaS layout
+* Professional medical imagery
+* Investor-ready appearance
+* White background with #0093D5 accents
+* Clean typography and generous whitespace
+* Subtle AI and healthcare visual elements throughout

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Triage AI Website"
+version = "1.0.0"
+id = "artifacts/triage-ai-website"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19769
+
+[services.development]
+run = "pnpm --filter @workspace/triage-ai-website run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/triage-ai-website", "run", "build" ]
+publicDir = "artifacts/triage-ai-website/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19769"
+BASE_PATH = "/"
